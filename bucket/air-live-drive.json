@@ -20,9 +20,9 @@
 		"if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }",
 		"Start-Process -Wait \"$dir\\uninst.exe\" -ArgumentList @('/S', \"/D=$dir\") -Verb RunAs | Out-Null"
 	],
-	"bin":"AirLiveDrive/AirLiveDrive.exe",
+	"bin":"AirLiveDrive.exe",
     "persist": [
-        "AirLiveDrive/AirLiveDrive.exe.config"
+        "AirLiveDrive.exe.config"
     ]
 
 }
