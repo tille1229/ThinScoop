@@ -1,0 +1,62 @@
+{
+    "version": "2026.12.23.2316",
+    "description": "把腾讯 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，附 Web 管理面板",
+    "homepage": "https://github.com/misakano7545/workbuddy2api-panel",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v2026.12.23.2316/wb2api-panel-2026.12.23.2316-windows-amd64.zip",
+            "hash": "a3ae19ef1b142b072350f9e4958f5c3f76b7d4e88e6c97640753b3fef3798a38"
+        },
+        "arm64": {
+            "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v2026.12.23.2316/wb2api-panel-2026.12.23.2316-windows-arm64.zip",
+            "hash": "607b1370dcff5d6ebd20d199d0957735fb402d44ed109890df8678c54a222e53"
+        }
+    },
+    "bin": [
+        [
+            "wb2api.exe",
+            "wb2api",
+            "-config \"$persist_dir\\config.json\""
+        ]
+    ],
+    "persist": [
+        "config.json",
+        "data"
+    ],
+    "pre_install": [
+        "$persist_dir = ensure (persistdir $app $global)",
+        "if (!(Test-Path \"$persist_dir\\config.json\")) {",
+        "    $cfg = Get-Content \"$dir\\config.example.json\" -Raw -Encoding UTF8 | ConvertFrom-Json",
+        "    $cfg.api_key = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))",
+        "    [System.IO.File]::WriteAllText(\"$persist_dir\\config.json\", ($cfg | ConvertTo-Json -Depth 100), (New-Object System.Text.UTF8Encoding $false))",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "wb2api.exe",
+            "wb2api",
+            "-config \"$persist_dir\\config.json\""
+        ]
+    ],
+    "notes": [
+        "首次安装会在 persist 目录生成 config.json（含随机 api_key），默认监听 127.0.0.1:7863 并打开 Web 控制台。",
+        "如需关闭自动打开浏览器，可设置环境变量 WB2A_NO_BROWSER=1。",
+        "config.json 与 data/ 均持久化在 $persist_dir，升级不会丢失配置与账号池状态。"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/misakano7545/workbuddy2api-panel/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "(?:v|V)?(?<version>[\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v$version/wb2api-panel-$version-windows-amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v$version/wb2api-panel-$version-windows-arm64.zip"
+            }
+        }
+    }
+}
