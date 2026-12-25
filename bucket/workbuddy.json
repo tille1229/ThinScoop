@@ -1,5 +1,5 @@
 {
-    "version": "5.12.3.45538627",
+    "version": "5.13.2.46730741",
     "description": "A full-scenario AI workbench from Tencent.",
     "homepage": "https://www.workbuddy.cn",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.codebuddy.cn/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.12.3.45538627-ecf7b820.exe#/dl.7z",
-            "hash": "490454c9449a89bc65c183e782145d745a498bea862f5fd9c704a5d6795de160"
+            "url": "https://download.codebuddy.cn/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.13.2.46730741-396a5079.exe#/dl.7z",
+            "hash": "b0d42262b1c6f0bdc6a87ec09c2af24e4b792c8027da1dd281064292045c110b"
         }
     },
     "installer": {
@@ -18,11 +18,15 @@
             "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
         ]
     },
-    "shortcuts": [
-        [
-            "versions/5.12.3/WorkBuddy-app.exe",
-            "WorkBuddy"
-        ]
+    "post_install": [
+        "$shortVersion = ($version -split '\\.')[0..2] -join '.'",
+        "$exe = Get-Item \"$dir\\versions\\$shortVersion\\WorkBuddy-app.exe\"",
+        "$folder = Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\\Scoop Apps'",
+        "$wsShell = New-Object -ComObject WScript.Shell",
+        "$lnk = $wsShell.CreateShortcut(\"$folder\\WorkBuddy.lnk\")",
+        "$lnk.TargetPath = $exe.FullName",
+        "$lnk.WorkingDirectory = $exe.DirectoryName",
+        "$lnk.Save()"
     ],
     "checkver": {
         "url": "https://www.workbuddy.cn/v2/update?platform=workbuddy-win32-x64-user",

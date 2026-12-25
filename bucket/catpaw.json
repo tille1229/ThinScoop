@@ -20,7 +20,11 @@
     "persist": [
         "data/flutter_assets/asset/js"
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://api.github.com/repos/CatPawApp/CatPawOpen/releases",
+        "jsonpath": "$..assets[?(@.name =~ /windows_release_open_.*\\.7z/)].name",
+        "regex": "windows_release_open_(?<version>[\\d.]+_beta\\d+)\\.7z"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
