@@ -1,16 +1,16 @@
 {
-    "version": "2026.12.23.2316",
+    "version": "2026.12.28.2309",
     "description": "把腾讯 WorkBuddy 账号变成 OpenAI 兼容 API 的多账号网关，附 Web 管理面板",
     "homepage": "https://github.com/misakano7545/workbuddy2api-panel",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v2026.12.23.2316/wb2api-panel-2026.12.23.2316-windows-amd64.zip",
-            "hash": "a3ae19ef1b142b072350f9e4958f5c3f76b7d4e88e6c97640753b3fef3798a38"
+            "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v2026.12.28.2309/wb2api-panel-2026.12.28.2309-windows-amd64.zip",
+            "hash": "ba2f006660d64c78a069e687ea3c71fa00fcf60ca16f662d2d633463954316b6"
         },
         "arm64": {
-            "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v2026.12.23.2316/wb2api-panel-2026.12.23.2316-windows-arm64.zip",
-            "hash": "607b1370dcff5d6ebd20d199d0957735fb402d44ed109890df8678c54a222e53"
+            "url": "https://github.com/misakano7545/workbuddy2api-panel/releases/download/v2026.12.28.2309/wb2api-panel-2026.12.28.2309-windows-arm64.zip",
+            "hash": "9990d15c344e00d5bb0acb06f107682f2c1a3553bffcab4060ad39aa22a9db47"
         }
     },
     "bin": [
