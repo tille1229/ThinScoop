@@ -1,21 +1,37 @@
 {
-  "version": "3.3.0",
-  "description": "星辰超级智能体 TeleAgent - 中国电信自研 AI 办公助手",
-  "homepage": "https://ta.teleai.com.cn/",
-  "license": {
-    "identifier": "Proprietary",
-    "url": "https://www.teleai.com.cn/doc/RUgY3cSPMuhKl06aM1hw/CA3EOJi8MlwJH7gkEVQx"
-  },
-  "architecture": {
-    "64bit": {
-      "url": "https://agent.teleai.com.cn/superCowork/sapi/api/download/redirect/win-x64",
-      "hash": "5dccc5cfb751fd2150cd87b38b3d39b69323c4f54fc391b75822cff53b4cb1c1"
+    "version": "3.4.0",
+    "description": "星辰超级智能体 TeleAgent - 中国电信自研 AI 办公助手",
+    "homepage": "https://ta.teleai.com.cn/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.teleai.com.cn/doc/RUgY3cSPMuhKl06aM1hw/CA3EOJi8MlwJH7gkEVQx"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn01.teleai.com.cn/packages/3.4.0/TeleAgent-3.4.0-x64.exe",
+            "hash": "sha512:4999e74ecfafc3b04d1841b89330ff44d52c703fdb92d26a129b0ce4e9f54625419619710d6ce9f087f2fd371c3437d3aced87cd30b1ea1ea816d4b5b7dd13c6"
+        }
+    },
+    "shortcuts": [
+        [
+            "TeleAgent.exe",
+            "TeleAgent"
+        ]
+    ],
+    "notes": "checkver 以官方更新日志页为准（首个版本标题即最新版）；哈希取自 CDN 按版本目录的 latest.yml（sha512 base64，Scoop 自动转 hex），更新清单无需下载安装包。根目录 latest.yml 与 downloads/latest.yml 均为旧版引导源，不可用作版本检测。",
+    "checkver": {
+        "url": "https://www.teleai.com.cn/doc/YMP2z8La01W7T5qIHEww/vl1kQ5tUwikhl5urqiuD",
+        "regex": "<h1 id=\"heading-0\">V([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn01.teleai.com.cn/packages/$version/TeleAgent-$version-x64.exe",
+                "hash": {
+                    "url": "https://cdn01.teleai.com.cn/packages/$version/latest.yml",
+                    "regex": "sha512: $base64"
+                }
+            }
+        }
     }
-  },
-  "shortcuts": [
-    [
-      "TeleAgent.exe",
-      "TeleAgent"
-    ]
-  ]
 }

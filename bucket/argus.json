@@ -1,0 +1,51 @@
+{
+    "version": "0.10.1",
+    "description": "Rust 与 GPUI Kit 构建的现代 Windows 任务管理器（免安装单文件版）",
+    "homepage": "https://github.com/Ray-lea/Argus",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_x64.exe#/argus.exe",
+            "hash": "812d1f60254ccd0c14a24a18b55605aa0f109dde2b6a08b99feb15e0d8238a54"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_arm64.exe#/argus.exe",
+            "hash": "b8ade7ec7317ece340038a92fa12fac32d272f2c6bbb7e1ed6c2bc832b884712"
+        }
+    },
+    "bin": "argus.exe",
+    "shortcuts": [
+        [
+            "argus.exe",
+            "Argus"
+        ]
+    ],
+    "notes": [
+        "免安装单文件版。设置与历史保存在当前 Windows 用户的数据目录（与安装版共用），Scoop 升级不会丢失。",
+        "如启用了特权服务、任务管理器替换或开机自启，卸载前请先在“设置 → 权限”中清理这些系统组件；升级后需在同页单击“更新服务”。",
+        "系统要求：Windows 10 22H2（内部版本 19045）及以上（含 Windows 11），支持 DirectX 11 的图形设备。"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/Ray-lea/Argus/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "(?:v|V)?(?<version>[\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/argus.exe",
+                "hash": {
+                    "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+Argus_$version_x64\\.exe"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe#/argus.exe",
+                "hash": {
+                    "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+Argus_$version_arm64\\.exe"
+                }
+            }
+        }
+    }
+}
