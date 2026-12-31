@@ -8,17 +8,26 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://cdn01.teleai.com.cn/packages/3.4.0/TeleAgent-3.4.0-x64.exe",
+            "url": "https://cdn01.teleai.com.cn/packages/3.4.0/TeleAgent-3.4.0-x64.exe#/dl.7z",
             "hash": "sha512:4999e74ecfafc3b04d1841b89330ff44d52c703fdb92d26a129b0ce4e9f54625419619710d6ce9f087f2fd371c3437d3aced87cd30b1ea1ea816d4b5b7dd13c6"
         }
     },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force"
+    ],
     "shortcuts": [
         [
             "TeleAgent.exe",
-            "TeleAgent"
+            "TeleAgent Test"
         ]
     ],
-    "notes": "checkver 以官方更新日志页为准（首个版本标题即最新版）；哈希取自 CDN 按版本目录的 latest.yml（sha512 base64，Scoop 自动转 hex），更新清单无需下载安装包。根目录 latest.yml 与 downloads/latest.yml 均为旧版引导源，不可用作版本检测。",
+    "notes": [
+        "安装方式：解包官方 NSIS 安装包中的应用本体（app-64.7z），不运行安装器、不写注册表，不影响官方安装的 TeleAgent。",
+        "设置与历史保存在当前用户数据目录，与官方安装版共用；请勿同时运行两个实例。",
+        "checkver 以官方更新日志页为准；哈希取自 CDN 按版本目录的 latest.yml（sha512 base64，Scoop 自动转 hex），更新清单无需下载安装包。",
+        "根目录 latest.yml 与 downloads/latest.yml 均为旧版引导源，不可用作版本检测。"
+    ],
     "checkver": {
         "url": "https://www.teleai.com.cn/doc/YMP2z8La01W7T5qIHEww/vl1kQ5tUwikhl5urqiuD",
         "regex": "<h1 id=\"heading-0\">V([\\d.]+)"
@@ -26,7 +35,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://cdn01.teleai.com.cn/packages/$version/TeleAgent-$version-x64.exe",
+                "url": "https://cdn01.teleai.com.cn/packages/$version/TeleAgent-$version-x64.exe#/dl.7z",
                 "hash": {
                     "url": "https://cdn01.teleai.com.cn/packages/$version/latest.yml",
                     "regex": "sha512: $base64"
